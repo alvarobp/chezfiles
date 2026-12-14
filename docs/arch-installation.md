@@ -131,8 +131,10 @@ sudo pacman -S alacritty kitty \
 sudo pacman -S gnome-themes-extra
 sudo pacman -S xclip
 yay -S adwaita-qt5-git adwaita-qt6-git
-yay -S numix-circle-icon-theme-git
+yay -S numix-icon-theme-git numix-circle-icon-theme-git
 ```
+
+If the power icon is missing from GNOME Quick Settings when using Numix, rebuild both packages using the command above. Regular `yay -Syu` may not pick up upstream changes in `-git` packages. Switching temporarily to Adwaita can confirm whether the icon theme is responsible.
 
 Install Adwaita One Dark theme for GNOME following instructions from https://www.gnome-look.org/p/1827585. Restart or logout/login.
 
