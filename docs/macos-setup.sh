@@ -24,6 +24,11 @@ brew update
 # Bash Completion (required for bash completion to work)
 brew install bash-completion@2
 
+# Terminal Fonts
+brew install --cask \
+  font-cascadia-mono-nf \
+  font-caskaydia-mono-nerd-font
+
 # Terminal Tools
 brew install \
   bat \
