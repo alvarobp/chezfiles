@@ -12,3 +12,4 @@
 - [System preferences](preferences.py)
 - [Rex shortcut](rex-shortcut/)
 - [Optional Raycast Screen Sharing utility](raycast-screensharing/README.md)
+- [Optional USB-triggered monitor input switching](usb-monitor-switch/README.md)

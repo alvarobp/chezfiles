@@ -1,0 +1,9 @@
+{
+  "triggers": [
+    {"vendorID": 0, "productID": 0}
+  ],
+  "onAttach": ["/absolute/path/to/monitor-tool", "input-switch-arguments"],
+  "onDetach": null,
+  "debounceSeconds": 1,
+  "switchOnStartup": false
+}
