@@ -56,13 +56,32 @@ if $build_only; then
   exit 0
 fi
 
-python3 "$script_dir/configure.py" "$bin_dir/usb-monitor-switch" "$config" "$example"
+reconfigure=true
+if [ -f "$config" ] && "$bin_dir/usb-monitor-switch" --check-config "$config" >/dev/null 2>&1 &&
+  python3 -c 'import json, sys; sys.exit(json.load(open(sys.argv[1])) == json.load(open(sys.argv[2])))' "$config" "$example"; then
+  read -r -p "Existing configuration found. Reconfigure? [y/N] " answer
+  case "$answer" in
+    y|Y|yes|YES) ;;
+    *) reconfigure=false ;;
+  esac
+fi
+if $reconfigure; then
+  python3 "$script_dir/configure.py" "$bin_dir/usb-monitor-switch" "$config" "$example"
+else
+  printf 'Using existing configuration: %s\n' "$config"
+fi
 
 label=local.usb-monitor-switch
 domain="gui/$(id -u)"
 if launchctl print "$domain/$label" >/dev/null 2>&1; then
   read -r -p "Restart the running monitor switcher to apply these settings? [Y/n] " answer
   case "$answer" in
-    ''|y|Y|yes|YES) launchctl kickstart -k "$domain/$label" ;;
+    ''|y|Y|yes|YES) "$script_dir/enable.sh" ;;
+  esac
+else
+  read -r -p "Enable automatic monitor switching now and at login? [Y/n] " answer
+  case "$answer" in
+    ''|y|Y|yes|YES) "$script_dir/enable.sh" ;;
+    *) printf 'To enable it later, run %s/enable.sh\n' "$script_dir" ;;
   esac
 fi

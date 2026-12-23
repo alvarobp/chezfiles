@@ -29,15 +29,18 @@ The interactive setup guides you through:
    the monitor's menu before reading it, or enter a known code manually.
 3. Choosing attach and detach actions, optionally testing the commands, and
    setting startup behaviour and the USB debounce delay.
-4. Reviewing and saving `~/.config/usb-monitor-switch/config.json`.
+4. Reviewing and saving `~/.config/usb-monitor-switch/config.json`, then enabling
+   the LaunchAgent to start automatic switching immediately and at login.
 
 Run the same installer again whenever you want to update the binary or change
-settings. It offers to retain each existing choice, validates the configuration
-before saving, and asks whether to restart the LaunchAgent if already loaded.
+settings. If a valid configuration already exists, you can reuse it directly
+or reconfigure it. When reconfiguring, it offers to retain each existing choice
+and validates the configuration before saving. It then offers to start or
+restart the LaunchAgent.
 
-For a manual or unattended build, run `./mac/usb-monitor-switch/install.sh
---build-only` to build the executable and create the example configuration if
-needed. See the following sections for manual configuration details.
+For a manual or unattended build, run `./mac/usb-monitor-switch/install.sh --build-only`
+to build the executable and create the example configuration if needed.
+See the following sections for manual configuration details.
 
 ### Configure USB triggers
 
@@ -145,40 +148,23 @@ watcher.
 See the [reported Dell P2725QE input codes](https://github.com/markowieck/monitor-input-switcher/blob/main/mac/README.md)
 and [m1ddc usage](https://github.com/waydabber/m1ddc) for backend syntax.
 The keyboard and receiver presence changes were validated with the actual USB
-KVM in dry-run mode. Physical DDC/CI switching on each connection still needs
-validation.
+KVM in dry-run mode. The HDMI input readback on the Mac mini returned `4369`
+(`0x1111`). The standard input control uses the low byte (`17`), and the
+installer suggests that value for duplicated or oversized standard input
+readbacks, a [known behaviour of some Dell monitors](https://www.dell.com/community/en/conversations/monitors/u3821dw-unexpected-values-for-vcp-code-60/647f918df4ccf8a8de31a94c).
+Physical DDC/CI switching on each connection still needs validation.
 
 ## Run at login
 
-After successful foreground testing, stop the foreground process and install the
-LaunchAgent from the repository root:
+The interactive installer offers to enable automatic switching after saving the
+configuration. To enable it later or activate an already configured installation,
+stop any foreground watcher and run from the repository root:
 
 ```bash
-(
-  set -e
-  mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
-  label=local.usb-monitor-switch
-  plist="$HOME/Library/LaunchAgents/$label.plist"
-  temporary=$(mktemp "$plist.XXXXXX")
-  trap 'rm -f "$temporary"' EXIT
-
-  cp "mac/usb-monitor-switch/$label.plist" "$temporary"
-  plutil -replace ProgramArguments -array "$temporary"
-  plutil -insert ProgramArguments.0 -string "$HOME/.local/bin/usb-monitor-switch" "$temporary"
-  plutil -insert ProgramArguments.1 -string "$HOME/.config/usb-monitor-switch/config.json" "$temporary"
-  plutil -replace StandardOutPath -string "$HOME/Library/Logs/usb-monitor-switch.log" "$temporary"
-  plutil -replace StandardErrorPath -string "$HOME/Library/Logs/usb-monitor-switch.log" "$temporary"
-  plutil -lint "$temporary"
-  chmod 644 "$temporary"
-  mv -f "$temporary" "$plist"
-
-  domain="gui/$(id -u)"
-  if launchctl print "$domain/$label" >/dev/null 2>&1; then
-    launchctl bootout "$domain/$label"
-  fi
-  launchctl bootstrap "$domain" "$plist"
-)
+./mac/usb-monitor-switch/enable.sh
 ```
+
+This installs and starts `local.usb-monitor-switch` for the logged-in user.
 
 To follow the log or restart the agent after editing configuration or updating the
 binary:
@@ -188,12 +174,14 @@ tail -f ~/Library/Logs/usb-monitor-switch.log
 launchctl kickstart -k "gui/$(id -u)/local.usb-monitor-switch"
 ```
 
-To disable automatic switching, unload the agent and remove its plist:
+To stop automatic switching immediately and disable it at login, run:
 
 ```bash
-launchctl bootout "gui/$(id -u)/local.usb-monitor-switch"
-rm ~/Library/LaunchAgents/local.usb-monitor-switch.plist
+./mac/usb-monitor-switch/disable.sh
 ```
+
+Run `./mac/usb-monitor-switch/enable.sh` to start it again using your saved
+configuration.
 
 ## Implementation
 

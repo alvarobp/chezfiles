@@ -155,6 +155,11 @@ def configure_m1ddc(executable):
             current = None
         else:
             print(f"Monitor reports input code {current}.")
+            if control == "input" and int(current) > 255:
+                # Standard DDC input selection is a one-byte VCP value. Some
+                # monitors return the input code in both bytes of the readback.
+                current = str(int(current) & 0xff)
+                print(f"Standard input uses the low byte. Suggested input code: {current}.")
     else:
         current = None
     while True:
@@ -181,6 +186,11 @@ def configure_action(label, existing, default_enabled):
     print(f"\n{label}")
     if existing:
         print(f"Current command: {shlex.join(existing)}")
+        if (Path(existing[0]).name == "m1ddc" and existing[-3:-1] == ["set", "input"]
+                and existing[-1].isdecimal() and int(existing[-1]) > 255):
+            code = int(existing[-1]) & 0xff
+            if yes(f"Standard input is a one-byte value. Use input code {code} instead?", True):
+                existing = [*existing[:-1], str(code)]
         if shutil.which(existing[0]) and yes("Keep this command?", True):
             return existing
         if not shutil.which(existing[0]):
