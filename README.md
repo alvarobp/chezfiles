@@ -18,6 +18,8 @@ chezmoi init --apply https://github.com/alvarobp/chezfiles.git
 
 From the repository root, run `./mac/setup.sh` to install packages and apply macOS preferences.
 
+The [native Rex shortcut](mac/rex-shortcut/README.md) is installed by macOS setup.
+
 See [Raycast over macOS Screen Sharing](mac/raycast-screensharing/README.md) for the optional Screen Sharing utility.
 
 See [USB-triggered monitor input switching](mac/usb-monitor-switch/README.md) to install the optional monitor input switcher on demand.

@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 
-import pathlib
 import plistlib
 import subprocess
 
@@ -87,46 +86,6 @@ preferences = {
     'com.apple.symbolichotkeys': {'AppleSymbolicHotKeys': hotkeys},
 }
 
-# Automator Quick Action to launch or activate Rex with Command-Option-T.
-service_name = 'Launch Rex app'
-rex_app = '/Applications/Rex.app'
-service_key = f'(null) - {service_name} - runWorkflowAsService'
-preferences['pbs'] = {
-    'NSServicesStatus': {
-        service_key: {
-            'key_equivalent': '@~t',
-            'presentation_modes': {
-                'ContextMenu': True,
-                'ServicesMenu': True,
-                'TouchBar': True,
-            },
-        },
-    },
-    'ServicesShortcutsPresent': True,
-}
-
-if not pathlib.Path(rex_app).is_dir():
-    raise SystemExit(f'Rex is missing at {rex_app}')
-
-target = pathlib.Path.home() / 'Library/Services' / (service_name + '.workflow') / 'Contents'
-source = pathlib.Path(__file__).resolve().parent / 'rex-shortcut' / (service_name + '.workflow') / 'Contents'
-service_files = {filename: plistlib.loads((source / filename).read_bytes())
-                 for filename in ('Info.plist', 'document.wflow')}
-for filename, data in service_files.items():
-    path = target / filename
-    if path.exists() and plistlib.loads(path.read_bytes()) != data:
-        raise SystemExit(f'Existing Rex service differs: {path}')
-
-print('Rex Quick Action: ', end='', flush=True)
-installed = False
-for filename, data in service_files.items():
-    path = target / filename
-    if not path.exists():
-        target.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(plistlib.dumps(data))
-        installed = True
-print('installed' if installed else 'already installed', flush=True)
-
 for domain, updates in preferences.items():
     update_preferences(domain, updates)
 
@@ -165,6 +124,4 @@ else:
         raise SystemExit('Could not verify Dark Mode')
     print('enabled and verified', flush=True)
 
-print('Refreshing macOS Services...', flush=True)
-run('/System/Library/CoreServices/pbs', '-update')
 print('macOS preferences complete.', flush=True)
