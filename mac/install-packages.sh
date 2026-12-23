@@ -47,7 +47,7 @@ brew install \
   mise
 
 # Apps
-brew install \
+brew install --cask --adopt \
   1password \
   brave-browser \
   chatgpt \
