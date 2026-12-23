@@ -136,8 +136,9 @@ path and display identifier as needed):
 The Dell typically reports the following input codes. Confirm the values with
 its firmware and your backend before enabling live switching. On the Mac mini,
 configure the HDMI input and verify DDC/CI over its direct HDMI connection.
-The Arch Linux host can use its own DisplayPort input switching command and USB
-watcher.
+The [Arch Linux counterpart](../../linux/usb-monitor-switch/README.md) uses
+BlueZ and the wireless receiver to select DisplayPort. Keep the Mac actions
+attach-only so that each host selects its own input.
 
 | Computer | Monitor connection | Typical DDC input code (decimal) |
 | --- | --- | ---: |
@@ -152,7 +153,8 @@ KVM in dry-run mode. The HDMI input readback on the Mac mini returned `4369`
 (`0x1111`). The standard input control uses the low byte (`17`), and the
 installer suggests that value for duplicated or oversized standard input
 readbacks, a [known behaviour of some Dell monitors](https://www.dell.com/community/en/conversations/monitors/u3821dw-unexpected-values-for-vcp-code-60/647f918df4ccf8a8de31a94c).
-Physical DDC/CI switching on each connection still needs validation.
+Switching from USB-C back to DisplayPort through the SER8 was verified with
+`ddcutil`. Test the Mac's own DDC/CI command separately.
 
 ## Run at login
 

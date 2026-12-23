@@ -1,0 +1,13 @@
+{
+  "bluetoothAddress": "AA:BB:CC:DD:EE:FF",
+  "receiver": {
+    "vendorID": 6645,
+    "productID": 12871,
+    "interface": 1,
+    "departureReports": [2, 2, 2, 2, 2, 2],
+    "resetReports": [1, 2, 3, 4],
+    "acceptFirstReturn": true
+  },
+  "onAttach": ["/usr/bin/ddcutil", "--sn", "MONITOR_SERIAL", "setvcp", "60", "15", "--noverify"],
+  "debounceSeconds": 1
+}

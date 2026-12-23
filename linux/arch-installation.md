@@ -87,6 +87,12 @@ sudo pacman -S bluez bluez-utils blueman
 
 More info: https://itsfoss.com/bluetooth-arch-linux/
 
+### Optional monitor input switching
+
+To select this machine's input when a paired Bluetooth device or a wireless
+keyboard connects, see [Monitor input switching](usb-monitor-switch/README.md).
+Check DDC/CI from the inactive input before enabling the systemd user service.
+
 ### Desktop Apps
 
 ```

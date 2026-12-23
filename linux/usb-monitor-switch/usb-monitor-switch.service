@@ -1,0 +1,11 @@
+[Unit]
+Description=Select the local monitor input on Bluetooth or wireless keyboard connection
+
+[Service]
+ExecStart=%h/.local/bin/usb-monitor-switch %h/.config/usb-monitor-switch/config.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

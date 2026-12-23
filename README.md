@@ -21,3 +21,9 @@ From the repository root, run `./mac/setup.sh` to install packages and apply mac
 See [Raycast over macOS Screen Sharing](mac/raycast-screensharing/README.md) for the optional Screen Sharing utility.
 
 See [USB-triggered monitor input switching](mac/usb-monitor-switch/README.md) to install the optional monitor input switcher on demand.
+
+## Arch Linux setup
+
+See the [Arch installation guide](linux/arch-installation.md). For optional
+[Bluetooth and wireless keyboard monitor switching](linux/usb-monitor-switch/README.md),
+run `./linux/usb-monitor-switch/install.sh` from the repository root.
