@@ -13,3 +13,9 @@ Shout-out to https://github.com/typecraft-dev/dotfiles :)
 ```
 chezmoi init --apply https://github.com/alvarobp/chezfiles.git
 ```
+
+## macOS setup
+
+From the repository root, run `./mac/setup.sh` to install packages and apply macOS preferences.
+
+See [Raycast over macOS Screen Sharing](mac/raycast-screensharing/README.md) for the optional Screen Sharing utility.

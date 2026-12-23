@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# macOS Setup Script
-# This script installs and configures tools for macOS
+# Install Homebrew, development tools, fonts and applications.
+
+set -e
 
 # Homebrew
 if ! command -v brew &> /dev/null; then
@@ -58,5 +59,3 @@ brew install \
   rectangle \
   rex-app \
   vlc
-
-echo "Setup complete! Please restart your terminal for changes to take effect."

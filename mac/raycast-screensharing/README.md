@@ -12,14 +12,14 @@ If the Xcode Command Line Tools are missing, install them with
 `xcode-select --install` and wait for installation to finish.
 
 From the root of this repository, copy and build the
-[Swift source](src/remote-raycast.swift):
+[Swift source](remote-raycast.swift):
 
 ```bash
 (
   set -e
   mkdir -p "$HOME/.local/bin"
 
-  src=docs/mac/src/remote-raycast.swift
+  src=mac/raycast-screensharing/remote-raycast.swift
   installed="$HOME/.local/bin/remote-raycast.swift"
   binary="$HOME/.local/bin/remote-raycast"
 
@@ -38,7 +38,7 @@ permissions.
 
 ## Run automatically at login
 
-Install the [LaunchAgent](src/com.alvarobp.remote-raycast.plist), replacing its
+Install the [LaunchAgent](com.alvarobp.remote-raycast.plist), replacing its
 path placeholders with your home directory:
 
 ```bash
@@ -51,7 +51,7 @@ path placeholders with your home directory:
   temporary=$(mktemp "$plist.XXXXXX")
   trap 'rm -f "$temporary"' EXIT
 
-  cp "docs/mac/src/$label.plist" "$temporary"
+  cp "mac/raycast-screensharing/$label.plist" "$temporary"
   plutil -replace ProgramArguments -array "$temporary"
   plutil -insert ProgramArguments.0 -string "$HOME/.local/bin/remote-raycast" "$temporary"
   plutil -replace StandardOutPath -string "$HOME/Library/Logs/remote-raycast.log" "$temporary"

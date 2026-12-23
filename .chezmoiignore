@@ -1,6 +1,7 @@
 README.md
 docs
 gnome
+mac
 
 # Linux-only configurations (X11/GNOME specific)
 {{ if eq .chezmoi.os "darwin" }}
